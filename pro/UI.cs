@@ -72,9 +72,9 @@ internal class UI:Form {
  Stats Window(ComboBox box,Session s,int from,int len){if(from+len>s.Duration)throw new IOException("Выбери участки, целиком входящие в обе записи.");var rows=Track.Read(Selected(box.SelectedItem),s).Frames.Where(x=>x.T>=from&&x.T<from+len).ToList();if(rows.Count==0)throw new IOException("В выбранном участке нет кадров.");return Stats.Of(rows,s.Target);}
  static string Delta(double a,double b,string unit){return String.Format("{0:F2} → {1:F2} {2}   Δ {3:+0.00;-0.00;0}   ({4})",a,b,unit,b-a,a==0?"—":((b-a)*100/a).ToString("+0.0;-0.0;0")+"%");}
  [STAThread] public static void Main(string[] args){Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);try{
- if(args.Length==1&&args[0]=="--smoke"){SelfTest.Run();return;}
+ if(args.Length==1&&args[0]=="--smoke"){Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);SelfTest.Run();return;}
  using(var gate=new System.Threading.Mutex(true,"Local\\QuietFencePro-"+System.Diagnostics.Process.GetCurrentProcess().SessionId,out boolNew)){if(!boolNew)return;Application.Run(new UI());}
- }catch(Exception e){if(args.Contains("--smoke")){Console.Error.WriteLine(e);Environment.Exit(1);}else MessageBox.Show(e.Message,"QuietFence Pro");}}
+ }catch(Exception e){if(args.Contains("--smoke")){System.IO.File.WriteAllText("smoke-error.txt",e.ToString());Environment.Exit(1);}else MessageBox.Show(e.Message,"QuietFence Pro");}}
  static bool boolNew;
 }
 }

@@ -24,7 +24,7 @@ internal static class SelfTest {
    using(var ui=new UI(true)){ui.Show();Application.DoEvents();using(var bmp=new Bitmap(ui.Width,ui.Height)){ui.DrawToBitmap(bmp,new Rectangle(Point.Empty,ui.Size));bmp.Save("QuietFence-Pro.png");}ui.Close();}
    File.WriteAllText(Path.Combine(dir,"session.json"),"{bad");bool rejected=false;try{Session.Load(dir);}catch{rejected=true;}Check(rejected,"invalid history");
    using(var g=System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("notepad.exe"){UseShellExecute=false})){
-    if(g!=null){try{var me=System.Diagnostics.Process.GetCurrentProcess();var cpu=me.TotalProcessorTime;var watch=Stopwatch.StartNew();var recorder=new Recorder(g,144,"CI — проверка тракта Windows","");string measured=recorder.Dir;
+    if(g!=null){try{var me=System.Diagnostics.Process.GetCurrentProcess();var cpu=me.TotalProcessorTime;var watch=Stopwatch.StartNew();var recorder=new Recorder(Process.GetProcessById(g.Id),144,"CI — проверка тракта Windows","");string measured=recorder.Dir;
      try{for(int i=0;i<5;i++){Thread.Sleep(1000);recorder.Tick();if(i==2)recorder.Mark("Рывок","CI");}}finally{recorder.Stop();}
      var measuredSession=Session.Load(measured);var tr=Track.Read(measured,measuredSession);
      Check(measuredSession.Samples.Count==5&&measuredSession.Marks.Count==1,"Windows recorder");
