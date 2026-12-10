@@ -1,0 +1,21 @@
+name: QuietFence Pro Windows release
+on:
+  push:
+    branches: [pro-desktop]
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./build.ps1
+        shell: powershell
+      - run: ./pro/build.ps1
+        shell: powershell
+      - name: Publish tested package
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v2.0.0-pro pro/QuietFence-Pro-Windows-x64.zip pro/QuietFence-Pro.png pro/SHA256SUMS.txt pro/Windows-check.txt --latest=false --target "$GITHUB_SHA" --title "QuietFence Pro 2.0 · SalmanTSP" --notes "Windows x64. Распакуйте ZIP и запустите QuietFencePro.exe. В комплекте PresentMon 2.6.1, руководство и классический фильтр доменов. Скриншот сделан на Windows при автоматической проверке."

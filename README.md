@@ -1,10 +1,24 @@
+![QuietFence Pro · SalmanTSP](pro/cover.jpg)
+
+# QuietFence Pro — игровой диагност для Windows
+
+**Отметь рывок в CS2 или другой игре и разбери его после сессии.** Горячая клавиша сохраняет момент на шкале записи. На графике можно увидеть время кадра, а рядом — доступные показания Windows и отдельную сетевую пробу. Для одиночной игры предусмотрена полностью локальная запись.
+
+**[Скачать QuietFence Pro для Windows x64](https://github.com/SalmanTSP/QuietFence/releases/download/v2.0.0-pro/QuietFence-Pro-Windows-x64.zip)** · [Страница выпуска](https://github.com/SalmanTSP/QuietFence/releases/tag/v2.0.0-pro) · [Руководство](pro/manual.md)
+
+Распакуй архив целиком, запусти **QuietFencePro.exe**, открой игру и при рывке нажми **Ctrl + Alt + F8**. После записи доступны разбор эпизодов, экспорт и сравнение двух прогонов. Автор — **SalmanTSP**.
+
+![Окно приложения на Windows](https://github.com/SalmanTSP/QuietFence/releases/download/v2.0.0-pro/QuietFence-Pro.png)
+
+## Классический фильтр доменов
+
 ![QuietFence — SalmanTSP](assets/cover.png)
 
 # QuietFence
 
 **Локальный фильтр рекламных и аналитических доменов для Windows 10/11 x64. Автор — SalmanTSP.**
 
-[Скачать QuietFence.exe](https://github.com/SalmanTSP/QuietFence/releases/latest/download/QuietFence.exe) · [Релизы и контрольная сумма](https://github.com/SalmanTSP/QuietFence/releases/latest)
+[Скачать QuietFence.exe](https://github.com/SalmanTSP/QuietFence/releases/download/v1.0.0/QuietFence.exe) · [Релизы и контрольная сумма](https://github.com/SalmanTSP/QuietFence/releases/latest)
 
 ### Первый запуск
 
